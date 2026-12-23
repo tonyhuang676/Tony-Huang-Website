@@ -1,0 +1,12 @@
+# Original photos can contain location data. Only the cleaned copies in assets are published.
+/photos/
+.DS_Store
+# Private notes
+CLAUDE.md
+TODO.md
+.claude/
+# Local tools and PDF source pages, not part of the website
+add-photos.py
+make-pdf.sh
+*-print.html
+.gitkeep

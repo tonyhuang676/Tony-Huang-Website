@@ -14,12 +14,13 @@
   addEventListener('keydown', keys); addEventListener('pointerdown', click);
   const finish = () => {
     removeEventListener('wheel', block); removeEventListener('touchmove', block); removeEventListener('keydown', keys); removeEventListener('pointerdown', click);
-    root.classList.remove('loading', 'hold'); loader.remove(); history.scrollRestoration = 'auto';
+    root.classList.remove('loading', 'hold', 'reveal'); loader.remove(); history.scrollRestoration = 'auto';
   };
   if (title.getBoundingClientRect().bottom < 80) return finish(); // refreshed part-way down the page
 
-  const canvas = document.createElement('canvas'), pen = canvas.getContext('2d'), W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
-  canvas.width = W * dpr; canvas.height = H * dpr; loader.replaceChildren(canvas);
+  // FULL is taller than the screen on phones, to reach behind the browser's bottom bar.
+  const canvas = document.createElement('canvas'), pen = canvas.getContext('2d'), W = innerWidth, H = innerHeight, FULL = Math.max(H, loader.offsetHeight), dpr = Math.min(2, devicePixelRatio || 1);
+  canvas.width = W * dpr; canvas.height = FULL * dpr; loader.replaceChildren(canvas);
 
   // Letters and blocks, measured from the page itself.
   const css = getComputedStyle(title), font = `800 ${css.fontSize} "Darker Grotesque"`, letters = [], range = document.createRange();
@@ -57,8 +58,8 @@
 
     // Sketch plane
     plane(0); pen.globalAlpha = (1 - sink) * .5 * part(t, 0, 250); pen.strokeStyle = 'rgb(21 23 28/.16)'; pen.lineWidth = 1; pen.beginPath();
-    const g = small ? 30 : 48; for (let x = cx % g; x <= W; x += g) { pen.moveTo(x, 0); pen.lineTo(x, H); } for (let y = cy % g; y <= H; y += g) { pen.moveTo(0, y); pen.lineTo(W, y); }
-    pen.rect(0, 0, W, H); pen.stroke();
+    const g = small ? 30 : 48; for (let x = cx % g; x <= W; x += g) { pen.moveTo(x, 0); pen.lineTo(x, FULL); } for (let y = cy % g; y <= FULL; y += g) { pen.moveTo(0, y); pen.lineTo(W, y); }
+    pen.rect(0, 0, W, FULL); pen.stroke();
 
     // Extruded sides: slices from the back to the front
     pen.font = font; pen.lineJoin = 'round';
@@ -114,6 +115,7 @@
     if (t >= T.end || !loader.isConnected || !root.classList.contains('loading')) return finish();
     if (scrollY !== top) scrollTo({ top, behavior: 'instant' });
     if (t > T.back && !freed) { freed = true; root.classList.remove('hold'); }
+    if (t > T.face - 120) root.classList.add('reveal');
     draw(t); requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
