@@ -21,16 +21,23 @@
   const mouse = { x: -1, y: -1, vx: 0, vy: 0 };
 
   function setup() {
-    w = box.clientWidth; h = box.clientHeight;
+    // The water reaches past the title block, up behind the top bar and down behind the text below,
+    // and fades out on the way, so neither the drawing nor the swirls stop at a visible edge.
+    const tall = box.clientHeight, next = box.nextElementSibling, above = document.querySelector('.top')?.offsetHeight || 0;
+    const below = Math.round(Math.min(next ? next.offsetHeight : 0, tall * .7)), lead = title.offsetTop, end = above + tall;
+    w = box.clientWidth; h = above + tall + below;
+    canvas.style.top = -above + 'px'; canvas.style.height = h + 'px';
+    const fade = `linear-gradient(rgb(0 0 0/.35),rgb(0 0 0/.4) ${above}px,rgb(0 0 0/.8) ${above + lead}px,#000 ${above + lead * 1.5}px,#000 ${end - tall * .2}px,rgb(0 0 0/.55) ${end - tall * .06}px,rgb(0 0 0/.2) ${end + below * .12}px,rgb(0 0 0/.09) ${end + below * .55}px,transparent)`;
+    canvas.style.webkitMaskImage = canvas.style.maskImage = fade;
     const dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = w * dpr; canvas.height = h * dpr;
     pen.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cell = Math.max(3, Math.sqrt(w * h / 34000));
+    cell = Math.max(3, Math.sqrt(w * h / 46000));
     nx = Math.ceil(w / cell); ny = Math.ceil(h / cell);
     const n = nx * ny;
     // Draw the title at grid scale, letter by letter where the browser placed it.
     const m = document.createElement('canvas'); m.width = nx; m.height = ny;
-    const c = m.getContext('2d', { willReadFrequently: true }), at = box.getBoundingClientRect(), css = getComputedStyle(title);
+    const c = m.getContext('2d', { willReadFrequently: true }), at = canvas.getBoundingClientRect(), css = getComputedStyle(title);
     c.scale(1 / cell, 1 / cell); c.font = `800 ${css.fontSize} "Darker Grotesque"`;
     const up = c.measureText('H').fontBoundingBoxAscent, range = document.createRange();
     const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
@@ -166,16 +173,18 @@
     else go();
   }
   start();
-  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }).observe(box);
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }).observe(canvas);
   document.addEventListener('visibilitychange', go);
   let wait, size = w + 'x' + h;
   addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => { const s = box.clientWidth + 'x' + box.clientHeight; if (s !== size) { size = s; start(); } }, 200); });
   let last;
-  box.addEventListener('pointermove', e => {
-    const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / cell, y = (e.clientY - r.top) / cell;
+  addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) { last = null; return; }
+    const x = (e.clientX - r.left) / cell, y = (e.clientY - r.top) / cell;
     if (last) { const lim = v => Math.max(-.22, Math.min(.22, v)); mouse.vx = lim((x - last[0]) * .05); mouse.vy = lim((y - last[1]) * .05); }
     mouse.x = x; mouse.y = y; last = [x, y];
   });
-  box.addEventListener('pointerleave', () => { last = null; });
+  document.documentElement.addEventListener('pointerleave', () => { last = null; });
   box.wake = () => ({ nx, ny, bad: ux.some(v => !isFinite(v)), top: ux.reduce((a, v) => Math.max(a, Math.abs(v)), 0), budget });
 })();

@@ -102,7 +102,7 @@ if (!native && !calm) {
   const mix = (a, b, t) => `color-mix(in oklab, ${b} ${(Math.max(0, Math.min(1, t)) * 100).toFixed(1)}%, ${a})`;
   let last = '';
   const paint = () => {
-    const edge = bar.getBoundingClientRect().bottom, el = grounds.find(g => { const r = g.getBoundingClientRect(); return r.top <= edge && r.bottom > edge; });
+    const edge = bar.offsetHeight, el = grounds.find(g => { const r = g.getBoundingClientRect(); return r.top <= edge && r.bottom > edge; });
     let colour = 'var(--page)', dark = false;
     if (el && el.classList.contains('contact')) { colour = 'var(--accent)'; dark = true; }
     else if (el) {
@@ -117,4 +117,19 @@ if (!native && !calm) {
   addEventListener('scroll', paint, { passive: true });
   addEventListener('resize', paint);
   paint();
+
+  // Scrolling down the page slides the bar away; any scroll back up brings it straight back.
+  // At the very top it has no background, so the flow runs behind it.
+  const TOP = 48;
+  let was = 0, turn = 0, low = 0; // turn: where the last upward scroll ended; low: the furthest point down since the bar left
+  const slide = () => {
+    const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)); // ignores iPhone overscroll
+    if (y > was) { low = Math.max(low, y); if (y - turn > TOP) bar.classList.add('away'); }
+    else if (y < was && (low - y > 4 || y < TOP)) { turn = low = y; bar.classList.remove('away'); }
+    was = y;
+    if (y < TOP) bar.classList.add('clear'); else if (!bar.classList.contains('away')) bar.classList.remove('clear');
+  };
+  addEventListener('scroll', slide, { passive: true });
+  bar.addEventListener('focusin', () => { turn = was; bar.classList.remove('away'); if (was >= TOP) bar.classList.remove('clear'); });
+  slide();
 }
