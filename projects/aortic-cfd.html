@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aortic blood flow CFD, Tony Huang</title>
+<meta name="description" content="A simulation of blood flow through a healthy and a narrowed aorta, to see what a stenosis does to velocity, pressure and wall shear stress.">
+<link rel="stylesheet" href="../style.css">
+<script>
+document.documentElement.classList.add("js");
+// File names inside empty image slots show only on your own computer.
+if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.classList.add("draft");
+</script>
+<script src="../site.js" defer></script>
+<script src="../wake.js" defer></script>
+<script src="../vessel.js" defer></script>
+</head>
+<body class="g-vessel">
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Tony Huang</a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="keep" href="../resume.html">Resume</a>
+    <a class="button" href="../assets/docs/Tony_Huang_Portfolio.pdf" download>Portfolio PDF</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="ground">
+<div class="stream"><div class="wrap"><h1>Aortic blood flow CFD</h1></div></div>
+<div class="wrap grid page-head">
+  <p class="lead after">A simulation of blood flow through a healthy and a narrowed aorta, to see what a stenosis does to velocity, pressure and wall shear stress.</p>
+  <dl class="facts after"><div><dt>When</dt><dd>January to April 2026</dd></div><div><dt>Team</dt><dd>Individual project</dd></div><div><dt>Tools</dt><dd>STAR-CCM+, Onshape</dd></div></dl>
+</div>
+<div class="wrap cover"><figure><div class="frame vessel v-vessel"><div class="flow"><img class="under" src="../assets/images/cfd-stenosed-velocity-cut.png" alt=""><img class="over" src="../assets/images/cfd-stenosed-velocity-cut.png" width="1600" height="400" alt="Velocity contour of the narrowed vessel, with a fast jet starting at the throat"></div></div><figcaption>Velocity in the narrowed vessel. Flow enters at 1 m/s and reaches 2.48 m/s in the jet.</figcaption></figure></div>
+</div>
+<div class="wrap grid article">
+  <div class="side"><nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#process">Process</a><a href="#result">Result</a><a href="#next">What I’d do next</a><a href="#tools">Tools</a></nav></div>
+  <div class="main">
+<section id="problem" class="stack">
+<h2>Problem</h2>
+<p>Aortic stenosis narrows the path blood takes out of the heart. I wanted to see how that change in shape affects the flow, using two simplified vessels with the same length and diameter, one of them narrowed at the middle.</p>
+<figure class="try"><h3>Narrow the vessel yourself</h3>
+<canvas role="img" aria-label="Live flow through a vessel, coloured by speed"></canvas>
+<div class="control"><label for="cut">Narrowing <b>45%</b></label><input id="cut" type="range" min="0" max="65" step="1" value="45"><output for="cut"></output></div>
+<figcaption>A simplified 2D simulation running live in your browser. Blue is slow, red is fast. My STAR-CCM+ results are further down.</figcaption></figure>
+</section>
+<section id="role" class="stack">
+<h2>My role</h2>
+<p>This was an individual project. I built the geometry, meshed it, set up and ran the simulations, and wrote the report.</p>
+</section>
+<section id="process" class="stack">
+<h2>Process</h2>
+<div><h3>Geometry</h3><p>I modelled the aorta in Onshape as a straight vessel, 1.8 cm in diameter and 13 cm long. The diameter came from a lamb heart I measured in a dissection lab, and the length from literature. The second model narrows over a 2 cm section at the middle.</p></div><div><h3>Mesh and physics</h3><p>Both models use a polyhedral mesh with a 0.8 mm base size and five prism layers at the wall, where the velocity gradients are steepest. Blood is treated as a steady, laminar, Newtonian fluid with a density of 1060 kg/m³ and a viscosity of 3.5 cP.</p></div><div class="halves"><figure><div class="frame fit"><img src="../assets/images/cfd-cad.png" width="1480" height="800" alt="CAD model of the narrowed vessel" loading="lazy"></div><figcaption>The narrowed vessel in Onshape.</figcaption></figure><figure><div class="frame fit"><img src="../assets/images/cfd-mesh.png" width="1560" height="570" alt="Mesh of the narrowed vessel" loading="lazy"></div><figcaption>The same vessel meshed in STAR-CCM+.</figcaption></figure></div><div><h3>Convergence</h3><p>The healthy case converged smoothly within 500 iterations. The narrowed case kept oscillating through 1000, so I ran 100 more and checked that the flow pattern no longer changed in a meaningful way before using it.</p></div>
+</section>
+<section id="result" class="stack">
+<h2>Result</h2>
+<p>The narrowing creates a fast central jet with slow, recirculating flow beside it. Pressure falls sharply across the throat and only partly recovers downstream.</p><figure><div class="frame wide"><div class="flow"><img class="under" src="../assets/images/cfd-healthy-velocity.png" alt=""><img class="over" src="../assets/images/cfd-healthy-velocity.png" width="1600" height="400" alt="Velocity contour of the healthy vessel, smooth from end to end"></div></div><figcaption>Velocity in the healthy vessel, smooth from inlet to outlet. This run has a lower inlet velocity and its own colour scale, so compare the flow pattern and not the magnitudes.</figcaption></figure><figure><div class="frame wide"><div class="flow"><img class="under" src="../assets/images/cfd-stenosed-pressure.png" alt=""><img class="over" src="../assets/images/cfd-stenosed-pressure.png" width="1600" height="400" alt="Pressure contour of the narrowed vessel"></div></div><figcaption>Pressure in the narrowed vessel.</figcaption></figure><div class="halves"><figure><div class="frame fit"><img src="../assets/images/cfd-velocity-plot.png" width="2060" height="1150" alt="Plot of velocity along the narrowed vessel" loading="lazy"></div><figcaption>Velocity along the centre of the narrowed vessel.</figcaption></figure><figure><div class="frame fit"><img src="../assets/images/cfd-pressure-plot.png" width="2430" height="1310" alt="Plot of pressure along the narrowed vessel" loading="lazy"></div><figcaption>Pressure along the same line, with partial recovery near the outlet.</figcaption></figure></div><figure><div class="frame wide"><div class="flow"><img class="under" src="../assets/images/cfd-stenosed-wss.png" alt=""><img class="over" src="../assets/images/cfd-stenosed-wss.png" width="1600" height="400" alt="Wall shear stress vectors concentrated at the throat"></div></div><figcaption>Wall shear stress in the narrowed vessel, up to 71.9 Pa and concentrated at the throat.</figcaption></figure>
+</section>
+<section id="next" class="stack">
+<h2>What I’d do next</h2>
+<p>Real blood flow pulses, and blood is not perfectly Newtonian. The next version would use a pulsatile inlet, a non-Newtonian model, a more realistic aorta shape and a finer mesh for the narrowed case.</p>
+</section>
+<section id="tools" class="stack">
+<h2>Tools</h2>
+<p>STAR-CCM+ for meshing, solving and post-processing. Onshape for CAD.</p>
+</section>
+  </div>
+</div>
+</main>
+<div class="wrap"><a class="next grid" href="total-knee-replacement.html"><span>Next project</span><h2>Total knee replacement design</h2></a></div>
+
+<footer class="contact" id="contact" style="margin-top:0"><div class="wrap grid">
+  <h2 class="side">Contact</h2>
+  <div class="main">
+    <a class="mail" href="mailto:tony.huanggu.ca@gmail.com">tony.huanggu.ca@gmail.com</a>
+    <div class="links">
+      <a href="../assets/docs/Tony_Huang_Portfolio.pdf" download>Download portfolio</a>
+      <a href="../assets/docs/Tony_Huang_Resume.pdf" download>Download resume</a>
+      <a href="../resume.html">View resume</a>
+    </div>
+  </div>
+</div></footer>
+</body>
+</html>

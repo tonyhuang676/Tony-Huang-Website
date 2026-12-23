@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tony Huang, biomedical mechanical engineering</title>
+<meta name="description" content="Portfolio of Tony Huang, a biomedical mechanical engineering student at the University of Ottawa working on medical and assistive devices.">
+<link rel="stylesheet" href="style.css">
+<script>
+document.documentElement.classList.add("js");
+// File names inside empty image slots show only on your own computer.
+if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.classList.add("draft");
+// The loading screen shows when someone arrives or refreshes, but not when they come back to
+// this page from another page of the site, and never for people who turn motion off.
+(function () {
+  var nav = performance.getEntriesByType("navigation")[0], how = nav ? nav.type : "navigate";
+  var inside = document.referrer.indexOf(location.origin + "/") === 0;
+  if (location.hash || how === "back_forward" || (inside && how !== "reload") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("loading", "hold");
+  history.scrollRestoration = "manual";
+  setTimeout(function () { document.documentElement.classList.remove("loading", "hold"); }, 8000);
+})();
+</script>
+<script src="site.js" defer></script>
+<script src="wake.js" defer></script>
+<script src="beam.js" defer></script>
+<script src="cad.js" defer></script>
+</head>
+<body>
+<!-- Loading screen: data-load="cad", "femur" or "beam" -->
+<div class="loader" data-load="cad" aria-hidden="true"><svg viewBox="-20 -110 400 190"><text x="180" y="-12">0</text><path class="bar" d="M0,0H360"/><g class="left"><path class="prop" d="M0,3L-13,26H13Z"/><path class="floor" d="M-20,27H20"/></g><g class="right"><circle class="prop" cy="14.5" r="11.5"/><path class="floor" d="M-20,27H20"/></g></svg></div>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Tony Huang</a>
+  <nav aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#about">About</a>
+    <a class="keep" href="resume.html">Resume</a>
+    <a class="button" href="assets/docs/Tony_Huang_Portfolio.pdf" download>Portfolio PDF</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="stream"><div class="wrap"><h1>Tony<br>Huang</h1></div></div>
+<div class="wrap grid hero">
+  <p class="statement after">Mechanical design for medical and assistive devices.</p>
+  <div class="say after">
+    <p class="lead">I’m Tony Huang, a biomedical mechanical engineering student at the University of Ottawa, graduating August 2027. I’m looking for internships, co-ops and new grad roles.</p>
+    <div class="actions">
+      <a class="button" href="assets/docs/Tony_Huang_Portfolio.pdf" download>Download portfolio</a>
+      <a href="resume.html">View resume</a>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <ul class="projects" style="margin-top:0">
+<li class="project grid g-stick">
+  <div class="shot"><a href="projects/sledge-hockey-stick.html" aria-label="Assistive sledge hockey stick"><div class="frame v-stick"><img src="assets/images/sledge-sticks.jpg" width="922" height="1170" alt="Two crossed white ash sledge hockey sticks, each with a rail slot along its length" loading="lazy" data-slot="sledge-hero" style="object-position:50% 72%"></div></a></div>
+  <div class="text">
+    <h2><a href="projects/sledge-hockey-stick.html">Assistive sledge hockey stick</a></h2>
+    <p>A white ash stick with a sliding hand attachment, built for a player with limited upper-limb mobility.</p>
+    <dl class="facts"><div><dt>Award</dt><dd>1st place, Accessibility Design, uOttawa Design Day 2026</dd></div><div><dt>Team</dt><dd>Group design project</dd></div><div><dt>Tools</dt><dd>SolidWorks, 3D printing, woodworking</dd></div></dl>
+    <a class="go" href="projects/sledge-hockey-stick.html">View project</a>
+  </div>
+  <div class="trio"><div class="frame"><div class="slot" data-slot="sledge-attachment" data-alt="Close-up of the hand attachment"><strong>Image coming soon</strong><b>Close-up of the hand attachment</b><span>Save as sledge-attachment</span></div></div><div class="frame"><div class="slot" data-slot="sledge-cad" data-alt="SolidWorks model of the printed parts"><strong>Image coming soon</strong><b>SolidWorks model of the printed parts</b><span>Save as sledge-cad</span></div></div><div class="frame"><div class="slot" data-slot="sledge-prototypes" data-alt="Earlier prototypes side by side"><strong>Image coming soon</strong><b>Earlier prototypes side by side</b><span>Save as sledge-prototypes</span></div></div></div>
+</li>
+<li class="project grid g-vessel">
+  <div class="shot"><a href="projects/aortic-cfd.html" aria-label="Aortic blood flow CFD"><div class="frame fit v-vessel"><div class="flow"><img class="under" src="assets/images/cfd-thumb-cut.png" alt=""><img class="over" src="assets/images/cfd-thumb-cut.png" width="1600" height="260" alt="Velocity contour of blood speeding up through a narrowed vessel"></div></div></a></div>
+  <div class="text">
+    <h2><a href="projects/aortic-cfd.html">Aortic blood flow CFD</a></h2>
+    <p>What a narrowed aorta does to velocity, pressure and wall shear stress, compared with a healthy one.</p>
+    <dl class="facts"><div><dt>Finding</dt><dd>A 1 m/s inlet reaches 2.48 m/s in the jet</dd></div><div><dt>Team</dt><dd>Individual project</dd></div><div><dt>Tools</dt><dd>STAR-CCM+, Onshape</dd></div></dl>
+    <a class="go" href="projects/aortic-cfd.html">View project</a>
+  </div>
+  <div class="trio"><div class="frame fit"><img src="assets/images/cfd-cad-cut.png" width="1480" height="800" alt="CAD model of the narrowed vessel" loading="lazy"></div><div class="frame fit"><img src="assets/images/cfd-mesh-cut.png" width="1560" height="570" alt="Computational mesh of the narrowed vessel" loading="lazy"></div><div class="frame fit"><img src="assets/images/cfd-pressure-plot.png" width="2430" height="1310" alt="Plot of pressure along the vessel, dropping sharply at the narrowing" loading="lazy"></div></div>
+</li>
+<li class="project grid g-knee">
+  <div class="shot"><a href="projects/total-knee-replacement.html" aria-label="Total knee replacement design"><div class="frame fit v-knee"><img src="assets/images/knee-assembly-cut.png" width="1060" height="1200" alt="CAD render of the assembled four-part knee implant" loading="lazy"></div></a></div>
+  <div class="text">
+    <h2><a href="projects/total-knee-replacement.html">Total knee replacement design</a></h2>
+    <p>A cruciate-retaining implant for a reference patient with osteoarthritis, low bone density and no working ACL.</p>
+    <dl class="facts"><div><dt>My part</dt><dd>Joint function, force and moment calculations</dd></div><div><dt>Team</dt><dd>Six people</dd></div><div><dt>Methods</dt><dd>Free body diagrams, gait data, published implant loads</dd></div></dl>
+    <a class="go" href="projects/total-knee-replacement.html">View project</a>
+  </div>
+  <div class="trio"><div class="frame fit"><img src="assets/images/knee-femoral-cut.png" width="950" height="580" alt="Femoral component" loading="lazy"></div><div class="frame fit"><img src="assets/images/knee-insert-cut.png" width="800" height="500" alt="Tibial insert" loading="lazy"></div><div class="frame fit"><img src="assets/images/knee-tray-cut.png" width="800" height="520" alt="Tibial tray" loading="lazy"></div></div>
+</li>
+<li class="project grid g-inhaler">
+  <div class="shot"><a href="projects/inhaler-technique.html" aria-label="Inhaler technique feedback"><div class="frame v-inhaler"><div class="slot" data-slot="inhaler-concept" data-alt="Concept for the inhaler training device"><strong>Image coming soon</strong><b>Concept for the inhaler training device</b><span>Save as inhaler-concept</span></div></div></a></div>
+  <div class="text">
+    <h2><a href="projects/inhaler-technique.html">Inhaler technique feedback</a></h2>
+    <p>A training device that helps people use an inhaler correctly. Capstone project, in progress.</p>
+    <dl class="facts"><div><dt>My part</dt><dd>Kinematic and kinetic reference data, mechanical subsystems</dd></div><div><dt>Team</dt><dd>Capstone group</dd></div><div><dt>Stage</dt><dd>Concept complete, prototyping next</dd></div></dl>
+    <a class="go" href="projects/inhaler-technique.html">View project</a>
+  </div>
+  
+</li>
+  </ul>
+</section>
+
+<section class="wrap grid" id="experience">
+  <h2 class="side">Experience</h2>
+  <div class="main">
+<details open>
+  <summary><h3>Mechanical Engineering Intern</h3><span class="when">Aug 2025 to Jan 2026, May to Aug 2026</span><span class="where">Isomass Scientific, Calgary</span></summary>
+  <div class="more"><ul><li>Designed the degassing stage of a noble gas extraction system, working with a professional geologist to turn the science into mechanical specifications.</li><li>Turned the goals of a TIC/TOC analyser, which measures inorganic and organic carbon, into more than 10 design requirements for valve layout, furnace integration, casing and internal layout.</li><li>Built the 3D CAD assemblies in Shapr3D, fitting valves, fittings and furnace parts inside the enclosures, and prepared drawings.</li><li>Compared more than 20 valves, furnaces, fittings and vacuum parts on specification, price, lead time and compatibility, and handled RFQs with suppliers.</li><li>Applied design for manufacturing and assembly to precision gas-handling hardware, balancing tolerances, serviceability and cost.</li><li>Assembled and tested prototypes, and documented the work.</li></ul></div>
+</details><details>
+  <summary><h3>Academic Tutor</h3><span class="when">Sep 2023 to present</span><span class="where">Private tutoring, Ottawa</span></summary>
+  <div class="more"><ul><li>Taught more than 30 university students across technical subjects.</li><li>Adapted explanations and practice to how each student learns.</li></ul></div>
+</details><details>
+  <summary><h3>STEM Outreach Educator</h3><span class="when">May to Aug 2024</span><span class="where">University of Ottawa</span></summary>
+  <div class="more"><ul><li>Designed, built and tested more than 60 hands-on STEM projects.</li><li>Made more than 100 3D-printed models and ran laser cutters for project parts.</li><li>Worked with more than 50 educators on programs that reached 1,600 students.</li></ul></div>
+</details>
+    <p style="margin-top:28px"><a href="resume.html">See the full resume</a></p>
+  </div>
+</section>
+
+<section class="wrap grid" id="skills">
+  <h2 class="side">Skills</h2>
+  <div class="main"><div class="thirds"><div><h3>CAD</h3><p class="soft">SolidWorks, AutoCAD, Onshape, Shapr3D, FreeCAD</p></div><div><h3>Simulation and analysis</h3><p class="soft">STAR-CCM+, MATLAB</p></div><div><h3>Making</h3><p class="soft">3D printing, laser cutting, woodworking, machine shop fundamentals</p></div><div><h3>Code and electronics</h3><p class="soft">Python, C/C++, Java, Arduino</p></div><div><h3>Design work</h3><p class="soft">Drawings, bills of materials, sourcing and RFQs, prototype testing</p></div><div><h3>Safety training</h3><p class="soft">WHMIS, First Aid/CPR-AED Level C</p></div></div></div>
+</section>
+
+<section class="wrap grid" id="about">
+  <h2 class="side">About</h2>
+  <div class="main stack">
+    <div>
+      <p class="lead">I’m drawn to mechanical design that assists or improves how people move, like an exoskeleton that makes walking easier.</p>
+      <p class="soft">I like taking ideas like that and finding ways to push them further. So far that has meant a sledge hockey stick for a player with limited upper-limb mobility, a knee implant, and a device that trains inhaler technique. I’ve also interned at a scientific instrument company, and I tutor university students.</p>
+    </div>
+    <div class="thirds about-photos">
+      <figure><div class="frame"><div class="slot" data-slot="portrait" data-alt="Tony Huang at work"><strong>Image coming soon</strong><b>Tony Huang at work</b><span>Save as portrait</span></div></div><figcaption>Tony Huang.</figcaption></figure>
+      <figure><div class="frame"><div class="slot" data-slot="workshop" data-alt="Tony Huang in the workshop"><strong>Image coming soon</strong><b>Tony Huang in the workshop</b><span>Save as workshop</span></div></div><figcaption>Building in the workshop.</figcaption></figure>
+      <figure><div class="frame"><div class="slot" data-slot="outreach" data-alt="STEM outreach activity"><strong>Image coming soon</strong><b>STEM outreach activity</b><span>Save as outreach</span></div></div><figcaption>STEM outreach at the University of Ottawa.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact"><div class="wrap grid">
+  <h2 class="side">Contact</h2>
+  <div class="main">
+    <a class="mail" href="mailto:tony.huanggu.ca@gmail.com">tony.huanggu.ca@gmail.com</a>
+    <div class="links">
+      <a href="assets/docs/Tony_Huang_Portfolio.pdf" download>Download portfolio</a>
+      <a href="assets/docs/Tony_Huang_Resume.pdf" download>Download resume</a>
+      <a href="resume.html">View resume</a>
+    </div>
+  </div>
+</div></footer>
+</body>
+</html>

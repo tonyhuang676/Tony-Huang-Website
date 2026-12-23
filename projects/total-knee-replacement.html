@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Total knee replacement design, Tony Huang</title>
+<meta name="description" content="A preliminary cruciate-retaining implant for a reference patient with osteoarthritis, low bone density and no working ACL.">
+<link rel="stylesheet" href="../style.css">
+<script>
+document.documentElement.classList.add("js");
+// File names inside empty image slots show only on your own computer.
+if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.classList.add("draft");
+</script>
+<script src="../site.js" defer></script>
+<script src="../wake.js" defer></script>
+</head>
+<body class="g-knee">
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Tony Huang</a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="keep" href="../resume.html">Resume</a>
+    <a class="button" href="../assets/docs/Tony_Huang_Portfolio.pdf" download>Portfolio PDF</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="ground">
+<div class="stream"><div class="wrap"><h1>Total knee replacement design</h1></div></div>
+<div class="wrap grid page-head">
+  <p class="lead after">A preliminary cruciate-retaining implant for a reference patient with osteoarthritis, low bone density and no working ACL.</p>
+  <dl class="facts after"><div><dt>When</dt><dd>Fall 2026, MCG 4151</dd></div><div><dt>Team</dt><dd>Six people</dd></div><div><dt>My part</dt><dd>Joint function, force and moment calculations</dd></div></dl>
+</div>
+<div class="wrap cover"><figure><div class="frame fit object v-knee"><img src="../assets/images/knee-assembly-cut.png" width="1060" height="1200" alt="CAD render of the assembled implant"></div><figcaption>The assembled implant: femoral component, tibial insert, tibial tray and patellar button.</figcaption></figure></div>
+</div>
+<div class="wrap grid article">
+  <div class="side"><nav class="contents" aria-label="On this page"><a href="#problem">Problem</a><a href="#role">My role</a><a href="#loads">Loads</a><a href="#design">Design</a><a href="#result">Result</a><a href="#tools">Tools</a></nav></div>
+  <div class="main">
+<section id="problem" class="stack">
+<h2>Problem</h2>
+<p>The brief was a 65-year-old reference patient with medial osteoarthritis, weak quadriceps and low bone density. Without an ACL, the implant has to help resist the tibia sliding forward, and it should last for decades of walking.</p>
+</section>
+<section id="role" class="stack">
+<h2>My role</h2>
+<p>I worked on the joint function section and the joint force and moment calculations, which set the loads the rest of the team designed against.</p>
+</section>
+<section id="loads" class="stack">
+<h2>Loads</h2>
+<p>The model works up from the ground: a free body diagram of the foot gives the ankle force, which feeds a diagram of the shank and gives the force at the knee. We applied it to standing on one leg, a held 90° squat, and walking.</p><figure><div class="frame fit" style="aspect-ratio:16/9"><img src="../assets/images/knee-fbd.png" width="1600" height="880" alt="Hand-drawn free body diagrams of the foot and the shank" loading="lazy"></div><figcaption>Free body diagrams of the foot and shank for single-leg stance.</figcaption></figure><div><h3>Checking against measured data</h3><p>We compared the results with published loads from instrumented knee implants, scaled to the patient’s weight. The simple model reads low in stance because it leaves out muscles contracting against each other, and high in the deep squat. So the design uses measured loads where the model is too low, and calculated loads where it is a safe upper limit.</p></div><table><thead><tr><th>Activity</th><th>Calculated</th><th>Measured, scaled</th></tr></thead><tbody><tr><td>Single-leg stance</td><td>438 N</td><td>1,209 N</td></tr><tr><td>Held squat, 90°</td><td>2,072 N</td><td>1,181 N</td></tr><tr><td>Walking</td><td>864 to 1,400 N</td><td>1,219 N</td></tr></tbody></table><figure><div class="frame wide"><img src="../assets/images/knee-gait.png" width="1910" height="830" alt="Plots of knee compression and contact pressure over a gait cycle" loading="lazy"></div><figcaption>Knee compression and insert contact pressure over one walking cycle, from the team’s report.</figcaption></figure>
+</section>
+<section id="design" class="stack">
+<h2>Design</h2>
+<p>The team chose a cemented, fixed-bearing implant that keeps the patient’s own PCL. The rising back edge of the insert provides the forward restraint the missing ACL no longer can.</p><div class="halves"><figure><div class="frame fit"><img src="../assets/images/knee-femoral.png" width="950" height="580" alt="Femoral component" loading="lazy"></div><h3 style="margin:16px 0 4px">Femoral component</h3><p class="small soft">Cobalt-chromium, with a larger radius at the bottom and a smaller one at the back to allow deep flexion.</p></figure><figure><div class="frame fit"><img src="../assets/images/knee-insert.png" width="800" height="500" alt="Tibial insert" loading="lazy"></div><h3 style="margin:16px 0 4px">Tibial insert</h3><p class="small soft">Vitamin E-stabilized polyethylene, at least 8 mm thick, with a notch for the PCL.</p></figure><figure><div class="frame fit"><img src="../assets/images/knee-tray.png" width="800" height="520" alt="Tibial tray" loading="lazy"></div><h3 style="margin:16px 0 4px">Tibial tray</h3><p class="small soft">Titanium alloy, less stiff than cobalt-chromium, so more load reaches the low-density bone.</p></figure><figure><div class="frame fit"><img src="../assets/images/knee-button.png" width="800" height="520" alt="Patellar button" loading="lazy"></div><h3 style="margin:16px 0 4px">Patellar button</h3><p class="small soft">A 32 mm polyethylene dome that resurfaces the kneecap.</p></figure></div><div class="halves"><figure><div class="frame fit"><img src="../assets/images/knee-sketch.png" width="1680" height="1110" alt="Dimensioned sketch of the femoral profile" loading="lazy"></div><figcaption>Side profile of the femoral component, in millimetres.</figcaption></figure><figure><div class="frame fit"><img src="../assets/images/knee-drawing.png" width="1420" height="1048" alt="Engineering drawing of the assembly" loading="lazy"></div><figcaption>Assembly drawing.</figcaption></figure></div>
+</section>
+<section id="result" class="stack">
+<h2>Result</h2>
+<p>The team’s final report presents a four-part preliminary design. In the hand calculations, the tibial tray’s lowest safety factor was 1.49, in the held squat with most of the load on one side. Finite element analysis with medial support lost gave 3.01. Wear and fatigue testing of finished parts would be the next step.</p><figure><div class="frame wide"><img src="../assets/images/knee-fea.png" width="1940" height="980" alt="Stress maps of the tibial tray with full support and with medial support removed" loading="lazy"></div><figcaption>Stress on the tray in the 90° squat, fully supported and with medial support removed. Team analysis.</figcaption></figure>
+</section>
+<section id="tools" class="stack">
+<h2>Tools</h2>
+<p>Free body diagrams, static and dynamic analysis, published gait and implant load data. The team also used CAD, MATLAB and finite element analysis.</p>
+</section>
+  </div>
+</div>
+</main>
+<div class="wrap"><a class="next grid" href="inhaler-technique.html"><span>Next project</span><h2>Inhaler technique feedback</h2></a></div>
+
+<footer class="contact" id="contact" style="margin-top:0"><div class="wrap grid">
+  <h2 class="side">Contact</h2>
+  <div class="main">
+    <a class="mail" href="mailto:tony.huanggu.ca@gmail.com">tony.huanggu.ca@gmail.com</a>
+    <div class="links">
+      <a href="../assets/docs/Tony_Huang_Portfolio.pdf" download>Download portfolio</a>
+      <a href="../assets/docs/Tony_Huang_Resume.pdf" download>Download resume</a>
+      <a href="../resume.html">View resume</a>
+    </div>
+  </div>
+</div></footer>
+</body>
+</html>
