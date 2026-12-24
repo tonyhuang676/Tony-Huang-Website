@@ -42,10 +42,6 @@ if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.c
 <section id="problem" class="stack">
 <h2>Problem</h2>
 <p>Aortic stenosis narrows the path blood takes out of the heart. I wanted to see how that change in shape affects the flow, using two simplified vessels with the same length and diameter, one of them narrowed at the middle.</p>
-<figure class="try"><h3>Narrow the vessel yourself</h3>
-<canvas role="img" aria-label="Live flow through a vessel, coloured by speed"></canvas>
-<div class="control"><label for="cut">Narrowing <b>45%</b></label><input id="cut" type="range" min="0" max="65" step="1" value="45"><output for="cut"></output></div>
-<figcaption>A simplified 2D simulation running live in your browser. Blue is slow, red is fast. My STAR-CCM+ results are further down.</figcaption></figure>
 </section>
 <section id="role" class="stack">
 <h2>My role</h2>
@@ -58,6 +54,10 @@ if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.c
 <section id="result" class="stack">
 <h2>Result</h2>
 <p>The narrowing creates a fast central jet with slow, recirculating flow beside it. Pressure falls sharply across the throat and only partly recovers downstream.</p><figure><div class="frame wide"><div class="flow"><img class="under" src="../assets/images/cfd-healthy-velocity.png" alt=""><img class="over" src="../assets/images/cfd-healthy-velocity.png" width="1600" height="400" alt="Velocity contour of the healthy vessel, smooth from end to end"></div></div><figcaption>Velocity in the healthy vessel, smooth from inlet to outlet. This run has a lower inlet velocity and its own colour scale, so compare the flow pattern and not the magnitudes.</figcaption></figure><figure><div class="frame wide"><div class="flow"><img class="under" src="../assets/images/cfd-stenosed-pressure.png" alt=""><img class="over" src="../assets/images/cfd-stenosed-pressure.png" width="1600" height="400" alt="Pressure contour of the narrowed vessel"></div></div><figcaption>Pressure in the narrowed vessel.</figcaption></figure><div class="halves"><figure><div class="frame fit"><img src="../assets/images/cfd-velocity-plot.png" width="2060" height="1150" alt="Plot of velocity along the narrowed vessel" loading="lazy"></div><figcaption>Velocity along the centre of the narrowed vessel.</figcaption></figure><figure><div class="frame fit"><img src="../assets/images/cfd-pressure-plot.png" width="2430" height="1310" alt="Plot of pressure along the narrowed vessel" loading="lazy"></div><figcaption>Pressure along the same line, with partial recovery near the outlet.</figcaption></figure></div><figure><div class="frame wide"><div class="flow"><img class="under" src="../assets/images/cfd-stenosed-wss.png" alt=""><img class="over" src="../assets/images/cfd-stenosed-wss.png" width="1600" height="400" alt="Wall shear stress vectors concentrated at the throat"></div></div><figcaption>Wall shear stress in the narrowed vessel, up to 71.9 Pa and concentrated at the throat.</figcaption></figure>
+<figure class="try"><h3>Narrow the vessel yourself</h3>
+<canvas role="img" aria-label="Live flow through a vessel, coloured by speed"></canvas>
+<div class="control"><label for="cut">Narrowing <b>45%</b></label><input id="cut" type="range" min="0" max="65" step="1" value="45"><output for="cut"></output></div>
+<figcaption>A simplified 2D simulation running live in your browser. Blue is slow, red is fast. My STAR-CCM+ results are above.</figcaption></figure>
 </section>
 <section id="next" class="stack">
 <h2>What I’d do next</h2>
@@ -70,7 +70,7 @@ if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.c
   </div>
 </div>
 </main>
-<div class="wrap"><a class="next grid" href="sledge-hockey-stick.html"><span>Next project</span><h2>Assistive sledge hockey stick</h2></a></div>
+<div class="wrap"><a class="next grid" href="gas-systems.html"><span>Next project</span><h2>Noble gas and TIC/TOC systems</h2></a></div>
 
 <footer class="contact" id="contact" style="margin-top:0"><div class="wrap grid">
   <h2 class="side">Contact</h2>

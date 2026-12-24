@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noble gas and TIC/TOC systems, Tony Huang</title>
+<meta name="description" content="Mechanical design work by Tony Huang on a noble gas extraction system and a TIC/TOC analyser at Isomass Scientific.">
+<link rel="stylesheet" href="../style.css">
+<script>
+document.documentElement.classList.add("js");
+// File names inside empty image slots show only on your own computer.
+if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.classList.add("draft");
+</script>
+<script src="../site.js" defer></script>
+<script src="../wake.js" defer></script>
+<script src="../gas.js" defer></script>
+</head>
+<body class="g-gas">
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Tony Huang</a>
+  <nav aria-label="Main">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#about">About</a>
+    <a class="keep" href="../resume.html">Resume</a>
+    <a class="button" href="../assets/docs/Tony_Huang_Portfolio.pdf" download>Portfolio PDF</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="ground">
+<div class="stream"><div class="wrap"><h1>Noble gas and TIC/TOC systems</h1></div></div>
+<div class="wrap grid page-head wide">
+  <p class="lead after">Mechanical design for two laboratory instruments at Isomass Scientific. Each has to get a gas out of a sample and measure it reliably.</p>
+  <dl class="facts after"><div><dt>Role</dt><dd>Mechanical Engineering Intern, Calgary</dd></div><div><dt>When</dt><dd>Aug 2025 to Jan 2026, May to Aug 2026</dd></div><div><dt>Tools</dt><dd>Shapr3D, engineering drawings, supplier RFQs</dd></div></dl>
+</div>
+<div class="wrap duo">
+<section id="noble-gas">
+<canvas class="gas" data-draw="degas" role="img" aria-label="Animation: a magnetic stirrer turns water over in a vessel, and the gas dissolved in it escapes until little is left"></canvas>
+<h2>Noble gas degasser</h2>
+<p>Prepares water samples for tritium dating, which estimates how long water has been underground. Tritium is a radioactive form of hydrogen carried by rain. It decays into helium-3 with a half-life of about 12.3 years.</p>
+<p>Labs can measure that new helium-3 instead of the tritium. First, the helium already dissolved in the water has to come out. The water is then sealed for weeks or months, so new helium-3 must have come from tritium.</p>
+<span class="formula in"><sup>3</sup>H <span>→ <sup>3</sup>He + e<sup>−</sup> + ν̅</span></span>
+<h3>My part</h3>
+<p>I designed the degassing stage. A magnetic stirrer mixes the water vigorously, so the dissolved gas comes out faster. I worked with a professional geologist to turn the science into mechanical specifications.</p>
+</section>
+<section id="carbon">
+<canvas class="gas" data-draw="valve" role="img" aria-label="Animation of the TIC/TOC valve: in each of four positions, helium reaches the centre through one port and flows on to the furnace, CF4 and IRMS"></canvas>
+<h2>TIC/TOC analyser</h2>
+<p>Measures how much carbon a sample holds, split into total inorganic carbon (TIC), such as carbonates, and total organic carbon (TOC).</p>
+<p>The textbook approach turns each kind into carbon dioxide, which can then be measured. Acid releases it from the inorganic carbon, and heating with oxygen burns the organic carbon.</p>
+<p>The drawing steps through four valve positions; select one to hold it there. In each one, helium reaches the centre through a single port, then flows on to the furnace and the isotope ratio mass spectrometer (IRMS).</p>
+<span class="formula in">CO<sub>3</sub><sup>2−</sup> + 2H<sup>+</sup> <span>→ CO<sub>2</sub> + H<sub>2</sub>O</span></span>
+<span class="formula or">C + O<sub>2</sub> <span>→ CO<sub>2</sub></span></span>
+<h3>My part</h3>
+<p>I turned the goals for the analyser into more than 10 design requirements, covering valve layout, furnace integration, casing and internal layout.</p>
+</section>
+</div>
+</div>
+<div class="wrap rows">
+<section id="process" class="grid"><h2 class="side">Process</h2>
+<div class="main halves"><div><h3>Define</h3><p class="soft">Turned scientific goals into requirements and specifications that a design could be checked against.</p></div><div><h3>Model</h3><p class="soft">Built the 3D assemblies in Shapr3D, fitting valves, fittings and furnace parts inside the enclosures, and prepared drawings.</p></div><div><h3>Source</h3><p class="soft">Compared more than 20 valves, furnaces, fittings and vacuum parts on specification, price, lead time and compatibility, and handled RFQs with suppliers.</p></div><div><h3>Build and test</h3><p class="soft">Assembled and tested prototypes, balancing tolerances, serviceability and cost, and documented the work.</p></div></div>
+</section>
+<section id="result" class="grid"><h2 class="side">Result</h2>
+<div class="main"><p>The work went from scientific goals to assembled, tested prototypes. The detailed designs belong to Isomass, so this page covers the principles and my part in the work. I’m happy to talk through how I approached it.</p></div>
+</section>
+<section id="references" class="grid"><h2 class="side">References</h2>
+<div class="main"><ul class="small soft" style="margin:0;padding-left:1.1em">
+<li>Bajo et al. (2012), <a href="https://doi.org/10.5702/massspectrometry.A0009">a small mass spectrometer for monitoring helium isotopes in natural fluids</a>, Mass Spectrometry</li>
+<li>McMurtry et al. (2019), <a href="https://doi.org/10.1038/s41598-019-41360-5">helium isotope diffusion in glass and portable monitoring</a>, Scientific Reports</li>
+<li>Sumino et al. (2026), on-site isotope analysis for volcanic and seismic monitoring, Kanomax seminar at Goldschmidt 2026</li>
+<li>Clarke, Jenkins and Top (1976), <a href="https://doi.org/10.1016/0020-708x(76)90082-x">measuring tritium through helium-3</a>, International Journal of Applied Radiation and Isotopes</li>
+<li>US Geological Survey, <a href="https://water.usgs.gov/lab/3h3he/background">tritium and helium-3 dating</a></li>
+</ul></div>
+</section>
+</div>
+</main>
+<div class="wrap"><a class="next grid" href="sledge-hockey-stick.html"><span>Next project</span><h2>Assistive sledge hockey stick</h2></a></div>
+
+<footer class="contact" id="contact" style="margin-top:0"><div class="wrap grid">
+  <h2 class="side">Contact</h2>
+  <div class="main">
+    <a class="mail" href="mailto:tony.huanggu.ca@gmail.com">tony.huanggu.ca@gmail.com</a>
+    <div class="links">
+      <a href="../assets/docs/Tony_Huang_Portfolio.pdf" download>Download portfolio</a>
+      <a href="../assets/docs/Tony_Huang_Resume.pdf" download>Download resume</a>
+      <a href="../resume.html">View resume</a>
+    </div>
+  </div>
+</div></footer>
+</body>
+</html>

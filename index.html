@@ -25,6 +25,7 @@ if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.c
 <script src="wake.js" defer></script>
 <script src="beam.js" defer></script>
 <script src="cad.js" defer></script>
+<script src="gas.js" defer></script>
 </head>
 <body>
 <!-- Loading screen: data-load="cad", "femur" or "beam" -->
@@ -64,6 +65,14 @@ if (/^(localhost|127\..*|)$/.test(location.hostname)) document.documentElement.c
     <a class="go" href="projects/aortic-cfd.html">View project</a>
   </div>
   <div class="trio"><div class="frame fit"><img src="assets/images/cfd-cad-cut.png" width="1480" height="800" alt="CAD model of the narrowed vessel" loading="lazy"></div><div class="frame fit"><img src="assets/images/cfd-mesh-cut.png" width="1560" height="570" alt="Computational mesh of the narrowed vessel" loading="lazy"></div><div class="frame fit"><img src="assets/images/cfd-pressure-plot.png" width="2430" height="1310" alt="Plot of pressure along the vessel, dropping sharply at the narrowing" loading="lazy"></div></div>
+</li>
+<li class="project grid g-gas">
+  <h2><a href="projects/gas-systems.html">Noble gas and TIC/TOC systems</a></h2>
+  <div class="strip"><dl class="facts"><div><dt>Role</dt><dd>Mechanical Engineering Intern, Isomass Scientific</dd></div><div><dt>Tools</dt><dd>Shapr3D, engineering drawings, supplier RFQs</dd></div></dl><a class="go" href="projects/gas-systems.html">View project</a></div>
+  <div class="duo">
+    <div><a href="projects/gas-systems.html#noble-gas" aria-label="Noble gas degasser"><canvas class="gas" data-draw="degas" role="img" aria-label="Animation: a magnetic stirrer turns water over in a vessel, and the gas dissolved in it escapes until little is left"></canvas></a><h3>Noble gas degasser</h3><p>Gets water ready for tritium dating by stirring out the gas dissolved in it. I designed the degassing stage, working with a professional geologist on the specifications.</p></div>
+    <div><a href="projects/gas-systems.html#carbon" aria-label="TIC/TOC analyser"><canvas class="gas" data-draw="valve" role="img" aria-label="Animation of the TIC/TOC valve: in each of four positions, helium reaches the centre through one port and flows on to the furnace, CF4 and IRMS"></canvas></a><h3>TIC/TOC analyser</h3><p>Measures inorganic and organic carbon by turning each into carbon dioxide. I set more than 10 design requirements, from valve layout to furnace integration.</p></div>
+  </div>
 </li>
 <li class="project grid g-stick">
   <div class="shot"><a href="projects/sledge-hockey-stick.html" aria-label="Assistive sledge hockey stick"><div class="frame v-stick"><img src="assets/images/sledge-sticks.jpg" width="922" height="1170" alt="Two crossed white ash sledge hockey sticks, each with a rail slot along its length" loading="lazy" data-slot="sledge-hero" style="object-position:50% 72%"></div></a></div>

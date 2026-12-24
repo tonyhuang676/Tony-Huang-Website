@@ -78,12 +78,15 @@ a:hover{color:var(--accent);text-decoration-color:currentColor}
 .hero .say{grid-column:7/-1}
 
 /* Each project has its own ground colour, on the home page and on its own page */
-:root{--stick:#f3e4c4;--vessel:#d6e2f7;--knee:#f8dbd1;--inhaler:#d9ebdc}
-.g-stick{--ground:var(--stick);--from:var(--vessel)}
+:root{--gas:#e3dff5;--stick:#f3e4c4;--vessel:#d6e2f7;--knee:#f8dbd1;--inhaler:#d9ebdc}
+.g-stick{--ground:var(--stick);--from:var(--gas)}
+.g-gas{--ground:var(--gas);--from:var(--vessel)}
 .g-vessel{--ground:var(--vessel);--from:var(--page)}
 .g-knee{--ground:var(--knee);--from:var(--stick)}
 .g-inhaler{--ground:var(--inhaler);--from:var(--knee)}
 .ground{background:linear-gradient(var(--ground) calc(100% - 260px),var(--page));background:linear-gradient(in oklab,var(--ground) calc(100% - 260px),var(--page));padding-bottom:clamp(48px,6vw,96px)}
+/* Runs up behind the top bar, which is see-through at the top of the page */
+main>.ground{margin-top:-76px;padding-top:76px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
 
 section{padding-top:var(--space)}
@@ -92,7 +95,7 @@ section{padding-top:var(--space)}
 /* Home: projects */
 #work{padding-top:0}
 .projects{list-style:none;margin:0;padding:0}
-.project{background:linear-gradient(var(--from),var(--ground) 420px);background:linear-gradient(in oklab,var(--from),var(--ground) 420px);row-gap:0;grid-template-rows:auto auto auto 1fr auto;padding:clamp(48px,6vw,104px) max(var(--edge),calc((100vw - 1760px)/2 + var(--edge)))}
+.project{background:linear-gradient(var(--from),var(--ground) 420px);background:linear-gradient(in oklab,var(--from),var(--ground) 420px);row-gap:0;grid-template-rows:auto auto auto 1fr auto;padding:clamp(36px,3.8vw,68px) max(var(--edge),calc((100vw - 1760px)/2 + var(--edge)))}
 .project .text{display:contents}
 .project h2{grid-column:1/-1;grid-row:1;font-size:var(--display);line-height:.8;letter-spacing:-.035em;margin-bottom:clamp(28px,3.4vw,56px)}
 .project .shot{grid-column:1/9;grid-row:2/5}
@@ -129,6 +132,40 @@ img[src*="-cut"]{mix-blend-mode:normal!important}
 .frame.wide>img{width:100%;mix-blend-mode:multiply}
 .frame.fit>.flow{width:90%}
 figure{margin:0}
+/* Two instruments side by side, each with a live drawing of its principle (gas.js) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,64px) clamp(32px,5vw,96px)}
+.project .duo{grid-column:1/-1}
+.duo a{display:block}
+.gas{display:block;width:100%;aspect-ratio:8/5;margin-bottom:clamp(16px,2vw,32px)}
+.picker{position:relative;margin-bottom:clamp(16px,2vw,32px)}
+.picker .gas{margin:0}
+.positions{position:absolute;left:73.5%;top:19%;display:grid;justify-items:start;font-size:var(--small);line-height:1.4;white-space:pre}
+.positions span{font-weight:500;padding-bottom:6px}
+.positions button{font:inherit;font-weight:500;color:var(--soft);background:none;border:0;padding:6px 12px 6px 0;cursor:pointer}
+.positions button:hover{color:var(--ink)}
+.positions button.on{color:var(--hot)}
+.positions button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.3em}
+.duo section{padding-top:0}
+.duo h2{margin-bottom:20px}
+.duo h3{margin-bottom:8px}
+.duo p{margin:0 0 16px;max-width:none}
+.duo .formula{margin:24px 0}
+.project .duo p{margin:0}
+.project:has(.strip) h2{grid-column:1/9}
+.project .strip{grid-column:9/-1;grid-row:1;align-self:end;margin-bottom:clamp(28px,3.4vw,56px)}
+.project .strip .go{display:inline-block;margin-top:12px}
+.page-head.wide{padding-bottom:clamp(28px,3vw,48px)}
+.page-head.wide .lead{grid-column:1/7;max-width:none}
+.page-head.wide .facts{grid-column:7/-1;display:block}
+.page-head.wide .facts>div{display:grid}
+.page-head.wide .facts>div:first-child{border-top:0;padding-top:4px}
+.rows>section{padding-block:clamp(32px,3.5vw,56px);border-top:1px solid var(--line)}
+.rows>section:first-child{border-top:0}
+.formula{display:block;margin:0 0 14px;font:800 var(--title)/1 "Darker Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+.formula :is(sub,sup){font-size:.6em;line-height:0}
+.formula span{white-space:nowrap}
+.formula.in{color:var(--cold)}
+.formula.or{color:var(--hot)}
 figcaption{margin-top:12px;font-size:var(--small);line-height:1.5;color:var(--soft);max-width:64ch}
 
 /* Empty image slots. The file name line shows only on your own computer. */
@@ -279,14 +316,18 @@ body.leaving{opacity:0}
   .project h2{order:-3}
   .project .shot{order:-2;margin-bottom:24px}
   .project .trio{grid-row:auto}
+  .page-head.wide :is(.lead,.facts){grid-column:1/-1}
+  .project:has(.strip) h2,.project .strip{grid-column:1/-1;grid-row:auto}
+  .project .strip{order:1;margin:28px 0 0}
   .contents{position:static;display:flex;flex-wrap:wrap;gap:8px 20px}
   .contents a[aria-current]{translate:none}
   .contents button{margin:0}
 }
 @media (max-width:640px){
   .top .wrap{min-height:64px}
+  main>.ground{margin-top:-64px;padding-top:64px}
   .top nav{gap:16px}
-  .thirds,.halves,.page-head .facts{grid-template-columns:1fr}
+  .thirds,.halves,.duo,.page-head .facts{grid-template-columns:1fr}
   .page-head .facts{gap:0}
   .page-head .facts>div{display:grid}
   .trio{gap:10px}
@@ -296,6 +337,9 @@ body.leaving{opacity:0}
   summary .when{grid-column:1;grid-row:2}
   summary .where{grid-column:1;grid-row:3}
   summary::after{grid-column:2;grid-row:1}
+  .positions{top:6%;font-size:.75rem}
+  .positions span{padding-bottom:2px}
+  .positions button{padding-block:7px}
   .control{grid-template-columns:1fr}
   .control output{text-align:left}
   .try canvas{aspect-ratio:3}
